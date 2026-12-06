@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../css/pico.jade.css">
+	<link rel="stylesheet" href="comment-style.css">
+	<title>Comments for cybulskii-vladimir.github.io</title>
+</head>
+<body>
+	<div class="container sheet">
+	<header class="grid">
+		<div>
+		<h1>Comments forum with solitaire encryption</h1>
+		<!-- HTML Fallback if JS fails to populate active user -->
+		<p><small id="active-user-badge">Active GitHub/YandexID: <strong>Guest (Offline / JS Not Loaded)</strong></small></p>
+		</div>
+
+		<aside>
+		<nav>
+			<ul>
+			<li><a href="../index.html">← Personal page</a></li>
+			<li><a href="./codebook/index.html">Codebook</a></li>
+			<li><a href="#feed">Comments</a></li>
+			</ul>
+		</nav>
+		</aside>
+	</header>
+
+	<hr>
+
+	<main>
+		<noscript>
+		<article>
+			<strong>JavaScript is required:</strong> Please enable JavaScript to encrypt, decrypt, and load comments.
+		</article>
+		</noscript>
+
+		<section id="feed">
+		<h2>Comments</h2>
+
+		<!-- Compact info + highlighted warning directly above the post input -->
+		<p class="composer-notice">
+			<small>
+			Posts are encrypted locally using a 54-card deck (only latin A–Z letters are shifted; spaces and punctuation stay readable) bound to your username and can only be read by users who have your GitHub/YandexID name and deck key saved.
+			<br>
+			<mark>Important: Configure your GitHub/YandexID name and personal deck in the <a href="./book/">Codebook</a> before posting!</mark>
+			<br>
+			<mark>Note that other posters' YandexID names MUST have 'sc:' (as in SourceCraft) as a prefix to work properly!</mark>
+			</small>
+		</p>
+
+		<form id="post-form">
+			<div role="group">
+			<input type="text" id="post-message" placeholder="Write a comment to encrypt..." required>
+			<button type="submit">Encrypt &amp; Post</button>
+			</div>
+		</form>
+
+		<!-- HTML Fallback inside .post-sheet -->
+		<div class="post-sheet" id="post-feed">
+			<article>
+				<div class="post-header">
+					<span><strong>@system-fallback</strong> <small>(Default Static Post)</small></span>
+					<button class="outline secondary" disabled>Waiting for JS...</button>
+				</div>
+				<p class="post-body encrypted">Exkyi zsgeh untiq!</p>
+				<footer><small>If you still see this message, live post data could not be loaded.</small></footer>
+			</article>
+		</div>
+		</section>
+	</main>
+	</div>
+
+	<script src="./comments.js"></script>
+</body>
+</html>

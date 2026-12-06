@@ -1,0 +1,197 @@
+:root {
+	--pico-font-size: 100%;
+	--pico-line-height: 1.45;
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	padding-block: 2rem;
+}
+
+.sheet {
+	max-width: 900px;
+	min-height: calc(100vh - 4rem);
+	margin-inline: auto;
+	padding: 2rem;
+	background-color: var(--pico-background-color);
+	border-left: 3px solid var(--pico-primary);
+	border-right: 3px solid var(--pico-primary);
+}
+
+.post-sheet {
+	height: 55vh;
+	overflow-y: auto;
+	padding: 1rem;
+	margin-top: 1rem;
+	border: 1px solid var(--pico-muted-border-color);
+	border-radius: var(--pico-border-radius);
+	background-color: var(--pico-card-background-color);
+}
+
+.composer-notice {
+	margin-bottom: 0.75rem;
+	padding: 0.65rem 0.9rem;
+	border-left: 3px solid var(--pico-primary);
+	background-color: var(--pico-card-background-color);
+	border-radius: var(--pico-border-radius);
+}
+
+header.grid aside {
+	display: flex;
+	justify-content: flex-end;
+	align-items: flex-start;
+	text-align: right;
+}
+
+header.grid aside nav ul {
+	align-items: flex-end;
+}
+
+[role="group"] button,
+[role="group"] [role="button"] {
+	white-space: nowrap;
+	width: auto;
+	flex-shrink: 0;
+}
+
+.deck-toolbar {
+	display: flex;
+	gap: 0.4rem;
+	flex-wrap: wrap;
+}
+
+.deck-toolbar button {
+	width: auto;
+	margin: 0;
+	padding: 0.35rem 0.7rem;
+	font-size: 0.85rem;
+}
+
+/* 9 columns x 6 rows = exact 54 cards! */
+.deck-grid {
+	display: grid;
+	grid-template-columns: repeat(9, 1fr);
+	gap: 0.4rem;
+	margin-block: 1rem;
+	overflow: hidden;
+}
+
+.key-entry-row {
+	display: grid;
+	grid-template-columns: 1fr 2fr auto;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.key-entry-row input,
+.key-entry-row button {
+	margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+	.deck-grid {
+		grid-template-columns: repeat(6, 1fr);
+	}
+	.key-entry-row {
+		grid-template-columns: 1fr;
+	}
+}
+
+.playing-card {
+	user-select: none;
+	cursor: pointer;
+	text-align: center;
+	font-family: monospace;
+	font-weight: bold;
+	font-size: 0.9rem;
+	padding: 0.5rem 0.2rem;
+	border: 1px solid var(--pico-muted-border-color);
+	border-radius: 6px;
+	background-color: var(--pico-card-background-color);
+	transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.playing-card:hover {
+	border-color: var(--pico-primary);
+	transform: translateY(-2px);
+}
+
+.playing-card.red {
+	color: #e05252;
+}
+
+.playing-card.joker {
+	border-style: dashed;
+	color: var(--pico-primary);
+}
+
+.playing-card.selected {
+	outline: 2px solid var(--pico-primary);
+	background-color: var(--pico-primary-focus);
+}
+
+.playing-card[draggable="true"] {
+	cursor: grab;
+}
+
+.playing-card[draggable="true"]:active {
+	cursor: grabbing;
+}
+
+.playing-card.dragging {
+	opacity: 0.4;
+	transform: scale(0.95);
+}
+
+.playing-card {
+	position: relative; /* Needed for the glowing I-beam marker */
+}
+
+/* Glowing capital I-beam indicator on left or right gap */
+.playing-card.drop-left::before,
+.playing-card.drop-right::after {
+	content: "";
+	position: absolute;
+	top: -3px;
+	bottom: -3px;
+	width: 3px;
+	background-color: var(--pico-primary);
+	box-shadow: 0 0 8px var(--pico-primary), 0 0 3px var(--pico-primary);
+	border-radius: 2px;
+	pointer-events: none;
+	z-index: 10;
+}
+
+.playing-card.drop-left::before {
+	left: -0.25rem;
+	/* Top and bottom serifs to form a crisp capital 'I' */
+	border-top: 2px solid var(--pico-primary);
+	border-bottom: 2px solid var(--pico-primary);
+	width: 7px;
+	margin-left: -2px;
+	background: linear-gradient(
+		to right,
+		transparent 2px,
+		var(--pico-primary) 2px,
+								var(--pico-primary) 5px,
+								transparent 5px
+	);
+}
+
+.playing-card.drop-right::after {
+	right: -0.25rem;
+	border-top: 2px solid var(--pico-primary);
+	border-bottom: 2px solid var(--pico-primary);
+	width: 7px;
+	margin-right: -2px;
+	background: linear-gradient(
+		to right,
+		transparent 2px,
+		var(--pico-primary) 2px,
+								var(--pico-primary) 5px,
+								transparent 5px
+	);
+}
+
+
