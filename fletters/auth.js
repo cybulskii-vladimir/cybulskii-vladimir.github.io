@@ -1,4 +1,4 @@
-const API_BASE = 'https://pythonanywhere.com';
+const API_BASE = 'https://' + 'cybulskiiva' + '.pythonanywhere' + '.com';
 
 const userBadge = document.getElementById('active-user-badge');
 const githubBtn = document.getElementById('github-login-btn');
