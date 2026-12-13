@@ -220,3 +220,62 @@ z-index: 999;
 	vertical-align: middle;
 }
 
+/* High-visibility Auth CTA buttons */
+header.grid aside nav ul {
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.auth-cta {
+	padding: 0.45rem 0.95rem;
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.02em;
+	border-radius: var(--pico-border-radius);
+	box-shadow: 0 0 0 0 var(--pico-primary-focus);
+	animation: auth-pulse 2.2s infinite;
+	transition: transform 0.15s ease;
+}
+
+.auth-cta:hover {
+	transform: translateY(-2px);
+}
+
+/* Distinct warm crimson/amber accent for Yandex ID so both stand out clearly */
+.yandex-cta {
+	background-color: #fc3f1d;
+	border-color: #fc3f1d;
+	color: #ffffff;
+}
+
+.yandex-cta:hover {
+	background-color: #e03516;
+	border-color: #e03516;
+	color: #ffffff;
+}
+
+@keyframes auth-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.55);
+	}
+	70% {
+		box-shadow: 0 0 0 10px rgba(0, 168, 107, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(0, 168, 107, 0);
+	}
+}
+
+/* Dim and stop pulsing once the user is logged in */
+header.grid:has(#logout-link) .auth-cta {
+	animation: none;
+	opacity: 0.35;
+	filter: grayscale(0.6);
+	transform: none;
+}
+
+header.grid:has(#logout-link) .auth-cta:hover {
+	opacity: 0.75;
+	filter: none;
+}
+
