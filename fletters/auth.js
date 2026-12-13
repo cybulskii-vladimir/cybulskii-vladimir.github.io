@@ -1,4 +1,17 @@
 const API_BASE = 'https://' + 'cybulskiiva' + '.pythonanywhere' + '.com';
+const TOKEN_KEY = 'fletters_auth_token';
+
+const urlParams = new URLSearchParams(window.location.search);
+const incomingToken = urlParams.get('token');
+if (incomingToken) {
+  localStorage.setItem(TOKEN_KEY, incomingToken);
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+
+function getAuthHeaders() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
 const userBadge = document.getElementById('active-user-badge');
 const githubBtn = document.getElementById('github-login-btn');
@@ -14,37 +27,42 @@ githubBtn.href = `${API_BASE}/login/github`;
 yandexBtn.href = `${API_BASE}/login/yandex`;
 
 async function checkSession() {
-	try {
-		const res = await fetch(`${API_BASE}/api/me`, {
-			credentials: 'include'
-		});
-		if (!res.ok) throw new Error('Session check failed');
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    renderAuthHeader();
+    return;
+  }
 
-		const data = await res.json();
-		currentUser = data.user || null;
-		renderAuthHeader();
-	} catch {
-		userBadge.innerHTML = 'Active GitHub/YandexID: <strong>Guest (Backend Offline)</strong>';
-	}
+  try {
+    const res = await fetch(`${API_BASE}/api/me`, {
+      headers: getAuthHeaders()
+    });
+    if (!res.ok) throw new Error('Session check failed');
+
+    const data = await res.json();
+    currentUser = data.user || null;
+    if (!currentUser) localStorage.removeItem(TOKEN_KEY);
+    renderAuthHeader();
+  } catch {
+    userBadge.innerHTML = 'Active GitHub/YandexID: <strong>Guest (Backend Offline)</strong>';
+  }
 }
 
 function renderAuthHeader() {
-	if (!currentUser) {
-		userBadge.innerHTML = 'Active GitHub/YandexID: <strong>Guest (Not Logged In)</strong>';
-		return;
-	}
+  if (!currentUser) {
+    userBadge.innerHTML = 'Active GitHub/YandexID: <strong>Guest (Not Logged In)</strong>';
+    return;
+  }
 
-	userBadge.innerHTML = `Active GitHub/YandexID: <strong>${escapeHtml(currentUser.username)}</strong> (<a href="#" id="logout-link">Logout</a>)`;
-	document.getElementById('logout-link').addEventListener('click', async e => {
-		e.preventDefault();
-		await fetch(`${API_BASE}/logout`, {
-			method: 'POST',
-			credentials: 'include'
-		});
-		currentUser = null;
-		renderAuthHeader();
-	});
+  userBadge.innerHTML = `Active GitHub/YandexID: <strong>${escapeHtml(currentUser.username)}</strong> (<a href="#" id="logout-link">Logout</a>)`;
+  document.getElementById('logout-link').addEventListener('click', e => {
+    e.preventDefault();
+    localStorage.removeItem(TOKEN_KEY);
+    currentUser = null;
+    renderAuthHeader();
+  });
 }
+
 
 // ==========================================
 // 2. LEADERBOARD FETCH & RENDER
@@ -100,8 +118,11 @@ window.addEventListener('fletters:runFinished', async e => {
 	try {
 		const res = await fetch(`${API_BASE}/api/scores`, {
 			method: 'POST',
-			credentials: 'include',
-			headers: { 'Content-Type': 'application/json' },
+			headers: 
+			{ 
+				'Content-Type': 'application/json',
+				...getAuthHeaders() 
+			},
 			body: JSON.stringify(result)
 		});
 
