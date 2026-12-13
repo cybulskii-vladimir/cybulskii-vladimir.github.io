@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="../css/pico.jade.css">
+	<link rel="stylesheet" href="./style.css">
+	<title>FLetters</title>
+</head>
+<body>
+	<canvas id="projectile-canvas"></canvas>
+
+	<div class="container sheet">
+		<header class="grid">
+			<div>
+				<h1>FLetters</h1>
+				<p><small id="active-user-badge">Active GitHub/YandexID: <strong>Guest (Offline / JS Not Loaded)</strong></small></p>
+			</div>
+
+			<aside>
+				<nav>
+					<ul>
+						<li><a href="../index.html">← Personal page</a></li>
+						<li><a href="#" id="github-login-btn">GitHub Login</a></li>
+						<li><a href="#" id="yandex-login-btn">Yandex ID</a></li>
+					</ul>
+				</nav>
+			</aside>
+		</header>
+
+		<hr>
+
+		<main>
+			<noscript>
+				<article>
+					<strong>JavaScript is required:</strong> Please enable JavaScript to load levels and run the test.
+				</article>
+			</noscript>
+
+			<!-- SCREEN 1: LEVEL SELECTION MENU -->
+			<section id="menu-screen">
+				<div class="menu-toolbar">
+					<h2>Выбор уровня</h2>
+					<div role="group">
+						<button class="lang-btn" data-lang="ru">Русский (RU)</button>
+						<button class="lang-btn outline" data-lang="en">English (EN)</button>
+					</div>
+				</div>
+
+				<p class="composer-notice">
+					<small>
+						Небольшой экспериментальный бенчмарк-тест на параллельное мышление и координацию: печатайте текст, одновременно уклоняясь курсором от вылетающих в него букв.
+					</small>
+				</p>
+
+				<!-- Placeholder shown when no .txt levels are loaded -->
+				<div class="empty-levels-placeholder" id="empty-levels-msg">
+					nothing to see here for now!
+				</div>
+
+				<!-- Difficulty Cards Grid (Hidden until levels exist) -->
+				<div class="grid level-grid hidden" id="level-grid"></div>
+
+				<!-- Leaderboard Section -->
+				<section id="leaderboard-section">
+					<h3>Таблица рекордов</h3>
+					<table class="striped">
+						<thead>
+							<tr>
+								<th>Участник</th>
+								<th>Уровень</th>
+								<th class="text-right">WPM</th>
+							</tr>
+						</thead>
+						<tbody id="leaderboard-preview">
+							<tr>
+								<td colspan="3" style="text-align: center;">
+									<small>Нет сохранённых результатов</small>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+			</section>
+
+			<!-- SCREEN 2: GAME ARENA -->
+			<section id="game-screen" class="hidden">
+				<div class="hud-bar">
+					<div class="hud-stats">
+						<span>Уровень: <strong id="hud-level-name">-</strong></span>
+						<span>WPM: <strong id="hud-wpm">0.00</strong></span>
+						<span>Точность: <strong id="hud-accuracy">100.00%</strong></span>
+					</div>
+					<button class="outline secondary hud-back-btn" id="back-to-menu-btn">
+						← Назад к выбору
+					</button>
+				</div>
+
+				<div class="typing-sheet" id="typing-container"></div>
+			</section>
+		</main>
+
+		<hr>
+
+		<footer>
+			<p><small>FLetters — экспериментальный тест на параллельное мышление</small></p>
+		</footer>
+	</div>
+
+	<script type="module" src="./levels.js"></script>
+	<script type="module" src="./auth.js"></script>
+</body>
+</html>
