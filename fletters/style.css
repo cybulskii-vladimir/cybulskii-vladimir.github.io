@@ -182,3 +182,41 @@ z-index: 999;
 	color: #e11d48;
 	background-color: rgba(225, 29, 72, 0.15);
 }
+
+/* Scrollable Leaderboard with Sticky Header */
+.leaderboard-scroll {
+	max-height: 320px;
+	overflow-y: auto;
+	border: 1px solid var(--pico-muted-border-color);
+	border-radius: var(--pico-border-radius);
+}
+
+.leaderboard-scroll table {
+	margin-bottom: 0;
+}
+
+.leaderboard-scroll thead th {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	background-color: var(--pico-card-background-color);
+	border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+/* Compact Difficulty & Language Badge */
+.lb-badge {
+	display: inline-block;
+	margin-left: 0.45rem;
+	padding: 0.1rem 0.45rem;
+	font-family: monospace;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	border-radius: var(--pico-border-radius);
+	border: 1px solid var(--pico-primary);
+	color: var(--pico-primary);
+	background-color: var(--pico-primary-focus);
+	vertical-align: middle;
+}
+

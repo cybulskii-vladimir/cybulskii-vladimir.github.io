@@ -67,12 +67,45 @@ function renderAuthHeader() {
 // ==========================================
 // 2. LEADERBOARD FETCH & RENDER
 // ==========================================
+function rankLeaderboardRows(rows) {
+	if (!Array.isArray(rows) || rows.length <= 1) return rows;
+
+	// 1. Primary sort: Raw WPM descending (accuracy tie-breaker)
+	const byWpm = [...rows].sort((a, b) => {
+		const wpmDiff = Number(b.wpm) - Number(a.wpm);
+		return wpmDiff !== 0 ? wpmDiff : Number(b.accuracy) - Number(a.accuracy);
+	});
+
+	// 2. Slice Top 10% by WPM (at least top 3 entries when enough rows exist)
+	const topCount = Math.min(
+		byWpm.length,
+		Math.max(3, Math.ceil(byWpm.length * 0.1))
+	);
+
+	const topTier = byWpm.slice(0, topCount);
+	const standardTier = byWpm.slice(topCount);
+
+	// 3. Re-rank Top 10% using balanced accuracy weight:
+	//    score = WPM * (0.5 + 0.5 * (accuracy / 100)^2)
+	const topScore = r => {
+		const wpm = Number(r.wpm) || 0;
+		const accNorm = Math.max(0, Math.min(1, (Number(r.accuracy) || 0) / 100));
+		return wpm * (0.5 + 0.5 * accNorm * accNorm);
+	};
+
+	topTier.sort((a, b) => topScore(b) - topScore(a));
+
+	return [...topTier, ...standardTier];
+}
+
 async function loadLeaderboard() {
 	try {
 		const res = await fetch(`${API_BASE}/api/scores`);
 		if (!res.ok) return;
 
-		const rows = await res.json();
+		const rawRows = await res.json();
+		const rows = rankLeaderboardRows(rawRows);
+
 		if (!Array.isArray(rows) || rows.length === 0) {
 			leaderboardBody.innerHTML = `
 			<tr>
@@ -85,20 +118,27 @@ async function loadLeaderboard() {
 		}
 
 		leaderboardBody.innerHTML = rows
-		.map(
-			row => `
+		.map(row => {
+			const diffLabel = escapeHtml(row.difficulty || 'normal');
+			const langLabel = escapeHtml((row.lang || 'ru').toUpperCase());
+			return `
 			<tr>
 			<td><strong>${escapeHtml(row.username)}</strong></td>
-			<td>${escapeHtml(row.level_title)} <small>(${escapeHtml(row.difficulty)})</small></td>
+			<td>
+			${escapeHtml(row.level_title)}
+			<span class="lb-badge">${diffLabel} • ${langLabel}</span>
+			</td>
 			<td class="text-right"><strong>${Number(row.wpm).toFixed(2)}</strong> <small>(${Number(row.accuracy).toFixed(2)}%)</small></td>
 			</tr>
-			`
-		)
+			`;
+		})
 		.join('');
+
 	} catch {
 		// Keep default fallback row if backend is unreachable
 	}
 }
+
 
 function escapeHtml(str) {
 	return String(str)
@@ -118,10 +158,10 @@ window.addEventListener('fletters:runFinished', async e => {
 	try {
 		const res = await fetch(`${API_BASE}/api/scores`, {
 			method: 'POST',
-			headers: 
-			{ 
+			headers:
+			{
 				'Content-Type': 'application/json',
-				...getAuthHeaders() 
+				...getAuthHeaders()
 			},
 			body: JSON.stringify(result)
 		});

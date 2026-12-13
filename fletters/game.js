@@ -182,6 +182,23 @@ const ctx = canvas.getContext('2d');
 // ==========================================
 // 3. EXPORTED GAME LIFECYCLE CONTROLS
 // ==========================================
+function scrollToCurrentChar() {
+	const activeSpan = charSpans[currentIndex];
+	if (!activeSpan) return;
+
+	const containerRect = typingContainer.getBoundingClientRect();
+	const spanRect = activeSpan.getBoundingClientRect();
+
+	// Calculate vertical offset relative to the scrollable container and center it
+	const relativeTop = spanRect.top - containerRect.top + typingContainer.scrollTop;
+	const targetScroll = relativeTop - typingContainer.clientHeight / 2 + spanRect.height / 2;
+
+	typingContainer.scrollTo({
+		top: Math.max(0, targetScroll),
+							 behavior: 'smooth'
+	});
+}
+
 function advancePastNonLetters() {
 	while (currentIndex < targetChars.length && !LETTER_REGEX.test(targetChars[currentIndex])) {
 		charSpans[currentIndex].classList.remove('current', 'incorrect');
@@ -195,6 +212,7 @@ function advancePastNonLetters() {
 	}
 
 	charSpans[currentIndex].classList.add('current');
+	scrollToCurrentChar();
 	return true;
 }
 
@@ -215,6 +233,7 @@ export function startLevel(lvl, exitCb) {
 	hudAccuracy.textContent = '100.00%';
 
 	typingContainer.innerHTML = '';
+	typingContainer.scrollTop = 0;
 	charSpans = targetChars.map(char => {
 		const span = document.createElement('span');
 		span.className = 'char';
